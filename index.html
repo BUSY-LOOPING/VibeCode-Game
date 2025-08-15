@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Duel</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #222;
+    color: white;
+  }
+  #status {
+    font-size: 2em;
+    margin-top: 50px;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>⚡ Reaction Duel ⚡</h1>
+<p>Player 1: Press <b>A</b> | Player 2: Press <b>L</b> when you see "GO!"</p>
+<div id="status">Press Start</div>
+<button id="startBtn">Start Game</button>
+
+<script>
+let gameRunning = false;
+let readyToPress = false;
+let timeoutId;
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.addEventListener("keydown", keyHandler);
+
+function startGame() {
+  document.getElementById("status").textContent = "Get ready...";
+  gameRunning = true;
+  readyToPress = false;
+
+  // Random delay between 2–5 seconds before GO!
+  const delay = Math.floor(Math.random() * 3000) + 2000;
+  clearTimeout(timeoutId);
+  timeoutId = setTimeout(() => {
+    document.getElementById("status").textContent = "GO!";
+    readyToPress = true;
+  }, delay);
+}
+
+function keyHandler(e) {
+  if (!gameRunning) return;
+
+  const key = e.key.toLowerCase();
+
+  // Pressed too early
+  if (!readyToPress) {
+    if (key === 'a') {
+      endGame("Player 1 pressed too early! Player 2 wins! 🏆");
+    } else if (key === 'l') {
+      endGame("Player 2 pressed too early! Player 1 wins! 🏆");
+    }
+    return;
+  }
+
+  // First valid press after GO!
+  if (readyToPress) {
+    if (key === 'a') {
+      endGame("Player 1 wins! 🏆");
+    } else if (key === 'l') {
+      endGame("Player 2 wins! 🏆");
+    }
+  }
+}
+
+function endGame(message) {
+  document.getElementById("status").textContent = message;
+  gameRunning = false;
+  readyToPress = false;
+  clearTimeout(timeoutId);
+}
+</script>
+
+</body>
+</html>
